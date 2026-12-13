@@ -77,7 +77,7 @@
 
 ## 安装
 
-1. 下载 [releases/绵音-v1.0.apk](releases/绵音-v1.0.apk)
+1. 到 [Releases](https://github.com/yilink/-miyin-android/releases/latest) 下载 `mianyin-v1.0.apk`
 2. 传到手机安装（首次可能需要在系统设置里允许「安装未知来源应用」）
 3. 打开，登录站点账号即可同步收藏
 
