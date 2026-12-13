@@ -1,0 +1,7 @@
+# 让 GitHub 的语言统计以 Java 为主
+app/assets/** linguist-detectable=false
+docs/screenshots/** linguist-documentation=false
+
+# 截图是二进制
+*.png binary
+*.apk binary
