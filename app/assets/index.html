@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0e0f13">
+<title>绵音</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header id="topbar">
+  <button class="tb-btn" id="btnBack" aria-label="返回">
+    <svg viewBox="0 0 24 24"><path d="M15.5 4.5 7 12l8.5 7.5"/></svg>
+  </button>
+  <div id="tbTitle">ASMR</div>
+  <button class="tb-btn" id="btnTopSearch" aria-label="搜索">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+  </button>
+</header>
+
+<main id="view"></main>
+
+<!-- 下载进度 -->
+<div id="dlbar" class="hidden">
+  <div id="dlfill"></div>
+  <span id="dltxt"></span>
+</div>
+
+<!-- 底部迷你播放条 -->
+<div id="mini" class="hidden">
+  <div class="mini-cover"><img id="miniCover" alt=""></div>
+  <div class="mini-meta">
+    <div id="miniTitle">—</div>
+    <div id="miniSub">—</div>
+  </div>
+  <button class="mini-btn" id="miniPrev" aria-label="上一首">
+    <svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg>
+  </button>
+  <button class="mini-btn main" id="miniPlay" aria-label="播放">
+    <svg viewBox="0 0 24 24" id="miniPlayIcon"><path d="M8 5l12 7-12 7z"/></svg>
+  </button>
+  <button class="mini-btn" id="miniNext" aria-label="下一首">
+    <svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l9 7-9 7z"/></svg>
+  </button>
+</div>
+
+<nav id="tabbar">
+  <a data-tab="home" class="tab active">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+    <span>首页</span>
+  </a>
+  <a data-tab="search" class="tab">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <span>搜索</span>
+  </a>
+  <a data-tab="library" class="tab">
+    <svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.2 5.2 5.2 0 0 1 21.3 11c-1.8 4.4-9.3 9-9.3 9z"/></svg>
+    <span>收藏</span>
+  </a>
+  <a data-tab="downloads" class="tab">
+    <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
+    <span>下载</span>
+  </a>
+  <a data-tab="settings" class="tab">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>
+    <span>我的</span>
+  </a>
+</nav>
+
+<!-- 仅字幕悬浮按钮 -->
+<button id="subFab" class="fab" aria-label="仅字幕">
+  <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 14h4M13 14h4M7 10.5h10"/></svg>
+  <span>字幕</span>
+</button>
+
+<!-- 全屏播放器 -->
+<section id="player" class="sheet hidden">
+  <div class="pl-bg"><img id="plBg" alt=""></div>
+  <div class="pl-head">
+    <button class="tb-btn" id="plDown" aria-label="收起">
+      <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="pl-headmid">
+      <div id="plWork" class="pl-work">—</div>
+      <div id="plList" class="pl-list">—</div>
+    </div>
+    <button class="tb-btn" id="plMore" aria-label="更多">
+      <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+    </button>
+  </div>
+  <div class="pl-cover"><img id="plCover" alt=""></div>
+  <div class="pl-title" id="plTitle">—</div>
+  <div class="pl-time"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+  <input type="range" id="seek" min="0" max="1000" value="0" step="1">
+  <div class="pl-ctrl">
+    <button class="pl-btn sm" id="plMode" aria-label="循环模式">列表</button>
+    <button class="pl-btn" id="plPrev" aria-label="上一个">
+      <svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg>
+    </button>
+    <button class="pl-btn big" id="plPlay" aria-label="播放">
+      <svg viewBox="0 0 24 24" id="plPlayIcon"><path d="M8 5l12 7-12 7z"/></svg>
+    </button>
+    <button class="pl-btn" id="plNext" aria-label="下一个">
+      <svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l9 7-9 7z"/></svg>
+    </button>
+    <button class="pl-btn sm" id="plRate" aria-label="倍速">1.0x</button>
+  </div>
+  <div class="pl-extra">
+    <button class="chip" id="plLyricBtn">歌词</button>
+    <button class="chip" id="plQueueBtn">队列</button>
+    <button class="chip" id="plSubBtn">字幕</button>
+    <button class="chip" id="plSleepBtn">定时</button>
+  </div>
+
+  <!-- 歌词视图 -->
+  <div id="lyricView" class="lyric-view hidden">
+    <div class="lyric-bg"><img id="lyricBg" alt=""></div>
+    <div class="lyric-head">
+      <button class="tb-btn" id="lyricClose" aria-label="关闭">
+        <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="lyric-title" id="lyricTitle">歌词</div>
+      <div style="width:40px"></div>
+    </div>
+    <div class="lyric-list" id="lyricList"></div>
+  </div>
+
+  <!-- 悬浮字幕 -->
+  <div id="subLayer" class="sub-layer hidden"></div>
+
+  <!-- 字幕设置浮层 -->
+  <div id="subPanel" class="sub-panel hidden">
+    <div class="sp-row"><span>字号</span>
+      <button class="sp-btn" data-sub="-">A-</button>
+      <span id="spFont" class="sp-val">16</span>
+      <button class="sp-btn" data-sub="+">A+</button>
+    </div>
+    <div class="sp-row"><span>框高度</span>
+      <button class="sp-btn" data-subh="-">-</button>
+      <span id="spH" class="sp-val">自动</span>
+      <button class="sp-btn" data-subh="+">+</button>
+    </div>
+    <div class="sp-row"><span>同步偏移</span>
+      <button class="sp-btn" data-suboff="-0.5">-0.5s</button>
+      <span id="spOff" class="sp-val">0.0s</span>
+      <button class="sp-btn" data-suboff="+0.5">+0.5s</button>
+    </div>
+    <div class="sp-row"><span>换字幕</span>
+      <button class="sp-btn" id="spPick">选择文件</button>
+    </div>
+    <div class="sp-row"><span>外部悬浮</span>
+      <button class="sp-btn" id="spOverlay">在其他应用上显示</button>
+    </div>
+    <div class="sp-row"><button class="sp-btn wide" id="spClose">收起</button></div>
+  </div>
+
+  <div id="queuePanel" class="queuelist hidden"></div>
+</section>
+
+<!-- 登录面板 -->
+<section id="loginSheet" class="sheet hidden">
+  <div class="sheet-body">
+    <h2>登录 绵音</h2>
+    <p class="dim">使用 asmr-300.com 的账号，登录后可收藏、同步播放列表。</p>
+    <label class="field"><span>账号 / 邮箱</span><input id="lgName" type="text" autocomplete="username" autocapitalize="off"></label>
+    <label class="field"><span>密码</span><input id="lgPass" type="password" autocomplete="current-password"></label>
+    <div class="lg-err hidden" id="lgErr"></div>
+    <button class="btn primary block" id="lgSubmit">登录</button>
+    <button class="btn ghost block" id="lgClose">取消</button>
+  </div>
+</section>
+
+<!-- 通用操作面板 -->
+<section id="actionSheet" class="sheet hidden">
+  <div class="sheet-body" id="actionBody"></div>
+</section>
+
+<div id="toast"></div>
+
+<audio id="audio" preload="none"></audio>
+<script src="js/app.js"></script>
+</body>
+</html>
